@@ -53,7 +53,19 @@ class Interpreter {
                 }
 
                 Opcode.SHR -> {
-                    error("SHR is not implemented yet")
+                    val addressB = instruction.operands[0]
+                    val addressC = instruction.operands[1]
+
+                    val first = pop()
+                    val second = read(addressC)
+
+                    require(second in 0L..63L) {
+                        "Invalid shift amount: $second"
+                    }
+
+                    val result = first shr second.toInt()
+
+                    write(addressB, result)
                 }
             }
 
